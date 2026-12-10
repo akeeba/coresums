@@ -11,6 +11,14 @@
 
 * [Quick Start](quickstart.md). Getting started with CoreSums from source download to producing core checksums yourself.
 
+### Commands
+
+* [init](commands/init.md). Initialise the `sums.sqlite` database and import pre-existing data.
+* [sources](commands/sources.md). Discover new Joomla! and WordPress releases and their download URLs.
+* [versions](commands/versions.md). List the CMS versions known to the application.
+* [generate](commands/generate.md). Download CMS archives and calculate their file checksums.
+* [dump](commands/dump.md). Export the checksums and sources as JSON files for publication.
+
 ## Developing and Testing
 
 * [Testing](../tests/README.md). How to run the unit and integration tests.
