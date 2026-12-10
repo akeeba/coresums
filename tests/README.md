@@ -1,0 +1,49 @@
+# CoreSums Test Suite
+
+This directory contains the test suite for CoreSums.
+
+## Getting Started
+
+The test suite uses PHPUnit 11 and targets PHP 8.4+. Install dev dependencies and run:
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
+You can also use the Composer script alias, or Phing:
+
+```bash
+composer test
+phing test
+```
+
+## Layout
+
+All tests are under `tests/`. There are two suites declared in `phpunit.xml.dist`:
+
+- **Unit tests** under `tests/Unit/`. Fast, isolated tests of pure helper classes.
+- **Integration tests** under `tests/Integration/`. Tests which exercise commands end-to-end against a temporary SQLite database.
+
+You can run a single suite like so:
+
+```bash
+vendor/bin/phpunit --testsuite unit
+vendor/bin/phpunit --testsuite integration
+```
+
+You can run a single test class or filter like so:
+
+```bash
+vendor/bin/phpunit --filter GeneratePipeline
+```
+
+## Fixtures
+
+Test fixtures are in `tests/fixtures/`. The Generate pipeline test builds its archive fixtures programmatically the first time it runs (via `tests/fixtures/build-fixtures.php`); the generated archives are gitignored.
+
+## Notes
+
+- The suite always runs **offline**. HTTP requests stubbed with `GuzzleHttp\Handler\MockHandler`, and GitHub API calls are mocked. Do not introduce tests that hit the network.
+- `failOnWarning` and `failOnRisky` are enabled. `failOnDeprecation` is intentionally disabled because some upstream dependencies emit deprecation notices under newer PHP versions; these are not under our purview, and not considered bugs in our code.
+- When inserting rows via `Joomla\Database\DatabaseDriver::insertObject`, the second argument is passed by reference — always assign your object to a variable first.

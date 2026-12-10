@@ -1,0 +1,16 @@
+# CoreSums Documentation
+
+## General Information
+
+* [Published Checksums](published_checksums.md). Use our precomputed core checksums.
+* [Why Open-Source this?](why_foss.md). Why is this available as a FOSS project.
+* [Differences to WordPress' checksums endpoint](coresums-vs-wp-checksums.md). WordPress also has a core checksums endpoint. Here's why you may want to use CoreSums instead of it.
+* [License](../LICENSE.md). The AGPLv3 license text.
+
+## Using it
+
+* [Quick Start](quickstart.md). Getting started with CoreSums from source download to producing core checksums yourself.
+
+## Developing and Testing
+
+* [Testing](../tests/README.md). How to run the unit and integration tests.
