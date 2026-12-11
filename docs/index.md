@@ -7,9 +7,11 @@
 * [Differences to WordPress' checksums endpoint](coresums-vs-wp-checksums.md). WordPress also has a core checksums endpoint. Here's why you may want to use CoreSums instead of it.
 * [License](../LICENSE.md). The AGPLv3 license text.
 
-## Using it
+## Using
 
 * [Quick Start](quickstart.md). Getting started with CoreSums from source download to producing core checksums yourself.
+* [Running on a schedule](cron.md). Keep the checksums up-to-date, automatically.
+* [Publishing the updated checksums](publishing.md). Publish the checksums on a web server.
 
 ### Commands
 

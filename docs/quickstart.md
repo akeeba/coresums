@@ -12,6 +12,8 @@ php ./coresums.php sources --process
 php ./coresums.php dump --sources
 ```
 
+To keep this up to date, see [Running on a schedule](cron.md). To publish the checksums on your own web server, see [Publishing the updated checksums](publishing.md).
+
 ## Where the files are generated
 
 The `dump` command writes JSON files into an output folder, `tmp/dump` inside the repository by default. You can choose a different, **existing** folder by passing it as the argument:
@@ -49,23 +51,3 @@ php ./coresums.php dump --sources --gzip
 ```
 
 The dump is incremental: existing, valid files are never overwritten, versions without checksums yet are skipped, and each file is written to a temporary name and renamed into place, so an interrupted run never leaves a truncated file behind. Running `dump` repeatedly is therefore cheap.
-
-## Running on a schedule
-
-To keep your checksums up to date, only two steps are needed: discover new releases (which also generates their checksums), then re-dump. A cron entry like the following runs them every night:
-
-```cron
-15 3 * * * cd /path/to/coresums && php ./coresums.php sources --process && php ./coresums.php dump --sources --gzip
-```
-
-This is fast on a daily basis, as only newly discovered versions are downloaded and processed; everything already in the database is skipped.
-
-## Publishing the updated checksums
-
-Once the dump has run, copy the contents of the output folder (everything under `tmp/dump`, or your chosen output folder) into your public web root, e.g.:
-
-```bash
-rsync -a --delete tmp/dump/ /var/www/html/checksums/
-```
-
-This makes the files available at URLs matching the endpoint layout described in [Published Checksums](published_checksums.md), e.g. `https://example.com/checksums/joomla/5.0.0/sha256.json.gz` and `https://example.com/checksums/sources.json.gz`.
