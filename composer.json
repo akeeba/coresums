@@ -36,7 +36,9 @@
 	},
 	"autoload-dev": {
 		"psr-4": {
-			"Akeeba\\CoreSums\\Tests\\": "tests"
+			"Akeeba\\CoreSums\\Tests\\Unit\\": "tests/unit",
+            "Akeeba\\CoreSums\\Tests\\Integration\\": "tests/integration",
+            "Akeeba\\CoreSums\\Tests\\": "tests"
 		}
 	},
 	"scripts": {

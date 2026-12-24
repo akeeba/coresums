@@ -22,8 +22,8 @@ phing test
 
 All tests are under `tests/`. There are two suites declared in `phpunit.xml.dist`:
 
-- **Unit tests** under `tests/Unit/`. Fast, isolated tests of pure helper classes.
-- **Integration tests** under `tests/Integration/`. Tests which exercise commands end-to-end against a temporary SQLite database.
+- **Unit tests** under `tests/unit/`. Fast, isolated tests of pure helper classes.
+- **Integration tests** under `tests/integration/`. Tests which exercise commands end-to-end against a temporary SQLite database.
 
 You can run a single suite like so:
 

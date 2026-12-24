@@ -5,3 +5,6 @@
 /sums.sqlite
 /.plans/
 /.phpunit.cache/
+
+# Test run records and PHP notices reports
+/tests/integration/reports/*
