@@ -10,6 +10,9 @@ token). Without it the `sources` command cannot query the GitHub API.
 See the "Testing" section of `README.md` for the offline-only requirement, why
 `failOnDeprecation` is disabled, and the `insertObject` by-reference gotcha.
 
+`composer test`, `composer test:unit` and `composer test:integration` record what ran and its results in
+`tests/integration/reports/` (`tests/README.md`, "Test run records"). Raw `phpunit` calls do not.
+
 ## Project memory
 
 Read the matching file before starting that kind of work.

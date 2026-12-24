@@ -38,6 +38,10 @@ You can run a single test class or filter like so:
 vendor/bin/phpunit --filter GeneratePipeline
 ```
 
+## Test run records
+
+`composer test`, `composer test:unit`, `composer test:integration` and `phing test` leave one JSON file per suite in `tests/integration/reports/`, with the commit, the versions and each test's outcome. This needs a checkout of `akeeba/buildfiles` next to this repository; without it the tests run all the same, unrecorded. A raw `phpunit` records nothing. The folder is ignored by Git.
+
 ## Fixtures
 
 Test fixtures are in `tests/fixtures/`. The Generate pipeline test builds its archive fixtures programmatically the first time it runs (via `tests/fixtures/build-fixtures.php`); the generated archives are gitignored.
