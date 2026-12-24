@@ -4,7 +4,7 @@ This directory contains the test suite for CoreSums.
 
 ## Getting Started
 
-The test suite uses PHPUnit 11 and targets PHP 8.4+. Install dev dependencies and run:
+The test suite uses PHPUnit 10.5 and targets PHP 8.1 to 8.6. Install dev dependencies and run:
 
 ```bash
 composer install
